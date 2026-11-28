@@ -65,7 +65,7 @@ VLC Web Interface diperlukan karena `app.py` dan watchdog membaca status VLC mel
 VLC_PASSWORD=jitv2026
 VLC_HOST=http://localhost:8080
 PORT=5055
-DAFTAR_KAMERA_URL=http://10.200.253.2:8040/daftar_kamera (sewaktu-waktu berubah jika IP dashboard cctv daftar_kamera berubah, menyesuaikan IP dashboard monitoring CCTV)
+DAFTAR_KAMERA_URL=http://10.200.253.2:8040/daftar_kamera #(sewaktu-waktu berubah jika IP dashboard cctv daftar_kamera berubah, menyesuaikan IP dashboard monitoring CCTV)
 
 WATCHDOG_VLC_HOST=http://localhost:8080
 WATCHDOG_VLC_PORT=
@@ -96,8 +96,10 @@ Tambahkan pasangan:
 { name: 'Alias CCTV', adm4: 'kode ADM4 BMKG' }
 ```
 
+## kode ADM4
+
 ```kode ADM4
-kode ADM4 diambil dari website BMKG, sebelum mencari ADM4, mencari lokasi CCTV berada di kabupaten,kecamatan mana, 
+diambil dari website BMKG, sebelum mencari ADM4, mencari lokasi CCTV berada di kabupaten,kecamatan mana, 
 setelah itu mencari kode ADM4 di website BMKG
 ```
 
