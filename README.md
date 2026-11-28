@@ -97,15 +97,11 @@ Tambahkan pasangan:
 ```
 
 ## kode ADM4
+kode ADM4 diambil dari website BMKG, sebelum mencari ADM4, mencari lokasi CCTV berada di kabupaten,kecamatan mana, 
+setelah itu mencari kode ADM4 di website BMKG.
 
-```kode ADM4
-diambil dari website BMKG, sebelum mencari ADM4, mencari lokasi CCTV berada di kabupaten,kecamatan mana, 
-setelah itu mencari kode ADM4 di website BMKG
-```
-
-```daftar_kamera
-jika terdapat error di alias_name dan cuaca pastikan di dashboard monitoring cctv URL rtmp sama semua, jika URL lokal maka seluruh CCTV menggunakan IP lokal, jika IP Public menggunakan IP Public semua
-```
+## daftar_kamera
+jika terdapat error di alias_name dan cuaca pastikan di dashboard monitoring cctv URL rtmp sama semua, jika URL lokal maka seluruh CCTV menggunakan IP lokal, jika IP Public menggunakan IP Public semua.
 
 Nama `name` harus sama dengan `alias_name` CCTV agar dapat dipasangkan otomatis.
 # PlayCCTV-
