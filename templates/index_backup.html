@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CCTV Now Playing</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        margin: 32px;
+        color: #111827;
+      }
+      .card {
+        padding: 20px 24px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        max-width: 560px;
+        box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+      }
+      .title {
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .subtitle {
+        margin-top: 6px;
+        color: #6b7280;
+        font-size: 14px;
+      }
+      .meta {
+        margin-top: 14px;
+        font-size: 13px;
+        color: #374151;
+        word-break: break-all;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #eef2ff;
+        color: #4338ca;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="badge" id="state">loading</div>
+      <div class="title" id="title">Loading...</div>
+      <div class="subtitle">Now Playing from VLC</div>
+      <div class="meta" id="uri"></div>
+    </div>
+
+    <script>
+      async function refresh() {
+        try {
+          const res = await fetch('/now', { cache: 'no-store' });
+          const data = await res.json();
+          document.getElementById('title').textContent = data.title || 'Unknown';
+          document.getElementById('uri').textContent = data.uri || '';
+          document.getElementById('state').textContent = data.state || 'unknown';
+        } catch (err) {
+          document.getElementById('state').textContent = 'error';
+        }
+      }
+
+      refresh();
+      setInterval(refresh, 2000);
+    </script>
+  </body>
+</html>

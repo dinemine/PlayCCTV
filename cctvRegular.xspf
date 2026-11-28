@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<playlist xmlns="http://xspf.org/ns/0/" xmlns:vlc="http://www.videolan.org/vlc/playlist/ns/0/" version="1">
+	<title>Daftar Kamera CCTV</title>
+	<trackList>
+		<track>
+			<location>rtmp://103.255.15.222:1935/vod/mp4:Pantauan_Wilayah_Bantul.mp4</location>
+			<title></title>
+			<annotation>Alias: Pantauan Wilayah Bantul</annotation>
+			<annotation>Wilayah: Bantul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>0</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-bantul/PasarBantul.stream</location>
+			<title></title>
+			<annotation>Alias: Pasar Bantul</annotation>
+			<annotation>Wilayah: Bantul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>1</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-bantul/SimpangPasebanUtara.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Paseban Utara</annotation>
+			<annotation>Wilayah: Bantul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>2</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-bantul/LapanganPaseban.stream</location>
+			<title></title>
+			<annotation>Alias: Lapangan Paseban</annotation>
+			<annotation>Wilayah: Bantul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>3</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-bantul/SimpangGoseTimur.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Gose Timur</annotation>
+			<annotation>Wilayah: Bantul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>4</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-bantul/SimpangJejeranSelatan.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Jejeran Selatan</annotation>
+			<annotation>Wilayah: Bantul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>5</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-bantul/SimpangKlodranUtara.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Klodran Utara</annotation>
+			<annotation>Wilayah: Bantul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>6</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-bantul/BunderanSrandakan.stream</location>
+			<title></title>
+			<annotation>Alias: Bunderan Srandakan</annotation>
+			<annotation>Wilayah: Bantul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>7</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://10.255.15.222:1935/cctv-public/ViewMangunan.stream</location>
+			<title></title>
+			<annotation>Alias: Kebun Buah Mangunan</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>8</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-public/ViewPandansari.stream</location>
+			<title></title>
+			<annotation>Alias: Pantai Pandansari</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>9</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-public/ViewParangtritis.stream</location>
+			<title></title>
+			<annotation>Alias: Pantai Parangtritis</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>10</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/vod/mp4:Pantauan_Wilayah_Kulon_Progo.mp4</location>
+			<title></title>
+			<annotation>Alias: Pantauan Wilayah Kulon Progo</annotation>
+			<annotation>Wilayah: Kulon Progo</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>11</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kp/Karangnongko.stream</location>
+			<title></title>
+			<annotation>Alias: Karangnongko</annotation>
+			<annotation>Wilayah: Kulon Progo</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>12</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kp/TetegKulon.stream</location>
+			<title></title>
+			<annotation>Alias: Teteg Kulon</annotation>
+			<annotation>Wilayah: Kulon Progo</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>13</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kp/TetegWetan.stream</location>
+			<title></title>
+			<annotation>Alias: Teteg Wetan</annotation>
+			<annotation>Wilayah: Kulon Progo</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>14</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kp/Terminal.stream</location>
+			<title></title>
+			<annotation>Alias: Terminal Wates</annotation>
+			<annotation>Wilayah: Kulon Progo</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>15</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kp/LabKes.stream</location>
+			<title></title>
+			<annotation>Alias: Barat Alun-alun Wates</annotation>
+			<annotation>Wilayah: Kulon Progo</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>16</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kp/TamanPemda.stream</location>
+			<title></title>
+			<annotation>Alias: Taman Pemda</annotation>
+			<annotation>Wilayah: Kulon Progo</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>17</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kp/Watulunyu.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Watulunyu</annotation>
+			<annotation>Wilayah: Kulon Progo</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>18</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/vod/mp4:Pantauan_Wilayah_Gunungkidul.mp4</location>
+			<title></title>
+			<annotation>Alias: Pantauan Wilayah Gunungkidul</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>19</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>http://103.255.15.222:1935/cctv-kominfogk/TuguSelamatDatangPatuk.stream</location>
+			<title></title>
+			<annotation>Alias: Tugu Selamat Datang Patuk</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>20</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfogk/BunderanPLN.stream</location>
+			<title></title>
+			<annotation>Alias: Bunderan PLN</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>21</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfogk/BunderanSiyonoFix.stream</location>
+			<title></title>
+			<annotation>Alias: Bunderan Siyono</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>22</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>http://103.255.15.138:5080/cctv-kominfogk/streams/AlunAlunWonosariFix.stream</location>
+			<title></title>
+			<annotation>Alias: Alun Alun Wonosari</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>23</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfogk/Simpang4RSUDFIX.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang RSUD GK</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>24</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfogk/TPRPantaiBaron1.stream</location>
+			<title></title>
+			<annotation>Alias: TPR Pantai Baron</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>25</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfogk/PantaiBaron.stream</location>
+			<title></title>
+			<annotation>Alias: Pantai Baron</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>26</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfogk/KodimGunungkidul.stream</location>
+			<title></title>
+			<annotation>Alias: Kodim Gunung Kidul</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>27</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfogk/PantaiWediombo.stream</location>
+			<title></title>
+			<annotation>Alias: Pantai Wediombo</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>28</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfogk/PantaiDrini.stream</location>
+			<title></title>
+			<annotation>Alias: Pantai Drini</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>29</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfogk/PantaiSepanjangFix.stream</location>
+			<title></title>
+			<annotation>Alias: Pantai Sepanjang</annotation>
+			<annotation>Wilayah: Gunungkidul</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>30</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-public/ViewNglanggeran.stream</location>
+			<title></title>
+			<annotation>Alias: Embung Nglanggeran</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>31</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-public/ViewSadeng.stream</location>
+			<title></title>
+			<annotation>Alias: Pantai Sadeng</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>32</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-public/ViewKrokoh.stream</location>
+			<title></title>
+			<annotation>Alias: Pantai Krokoh</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>33</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/vod/mp4:Pantauan_Wilayah_Sleman.mp4</location>
+			<title></title>
+			<annotation>Alias: Pantauan Wilayah Sleman</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>34</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfosleman/JembatanKrasakMagelang.stream</location>
+			<title></title>
+			<annotation>Alias: Jembatan Krasak Magelang</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>35</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfosleman/FlyOver_JomborTimur.stream</location>
+			<title></title>
+			<annotation>Alias: Fly Over Jombor Timur</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>36</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfosleman/PosPolisi_Jombor.stream</location>
+			<title></title>
+			<annotation>Alias: Pos Polisi Jombor</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>37</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfosleman/Pertigaan_PasarGamping.stream</location>
+			<title></title>
+			<annotation>Alias: Pertigaan Pasar Gamping</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>38</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfosleman/UPN2.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Selatan UPN</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>39</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs/MaguwoTimur.stream</location>
+			<title></title>
+			<annotation>Alias: Maguwo Timur</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>40</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfosleman/SimpangCitroli.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Citroli</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>41</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfosleman/Bundaran_UGM2.stream</location>
+			<title></title>
+			<annotation>Alias: Bundaran UGM</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>42</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfosleman/Simpang_Kolombo1.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Kolombo</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>43</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs/Denggung.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Denggung</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>44</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-kominfosleman/SimpangPrambanan1.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Prambanan</annotation>
+			<annotation>Wilayah: Sleman</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>45</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-public/ViewBreksi.stream</location>
+			<title></title>
+			<annotation>Alias: Tebing Breksi</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>46</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://10.255.15.222:1935/cctv-public/ViewCandiBoko.stream</location>
+			<title></title>
+			<annotation>Alias: Candi Ratu Boko</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>47</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://10.255.15.222:1935/cctv-public/ViewCandiIjo.stream</location>
+			<title></title>
+			<annotation>Alias: Candi Ijo</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>48</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-public/ViewTambakboyo.stream</location>
+			<title></title>
+			<annotation>Alias: Embung Tambakboyo</annotation>
+			<annotation>Wilayah: Public</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>49</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/vod/mp4:Pantauan_Wilayah_Yogyakarta.mp4</location>
+			<title></title>
+			<annotation>Alias: Pantauan Wilayah Yogyakarta</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>50</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/Wirobrajan.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Wirobrajan</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>51</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/Gramedia.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Gramedia</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>52</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/MargoUtomo_WismaRatih.stream</location>
+			<title></title>
+			<annotation>Alias: Margo Utomo Wisma Ratih</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>53</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/SimpangTerbanTimur.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Terban Timur</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>54</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/SimpangGambiranTimur.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Gambiran</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>55</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/Serangan.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Serangan</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>56</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/JogokariyanUtara.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Jogokariyan Utara</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>57</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>http://103.255.15.222:1935/atcs-kota/SimpangMelia.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Melia</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>58</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/Glagahsari.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Glagahsari</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>59</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/SimpangBalaikotaBarat.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Balaikota Barat</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>60</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/SimpangGondomananSelatan.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Gondomanan Selatan</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>61</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-uptmalioboro/UPTMalio21_UtaraInnaGaruda.stream</location>
+			<title></title>
+			<annotation>Alias: Malioboro Utara Hotel Inna Garuda</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>62</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/cctv-uptmalioboro/UPTMalio24_SimpangReksobayan.stream</location>
+			<title></title>
+			<annotation>Alias: Malioboro Simpang Reksobayan</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>63</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/KMNol.stream</location>
+			<title></title>
+			<annotation>Alias: Titik Nol Kilometer</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>64</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/Gondomanan.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Gondomanan</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>65</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+		<track>
+			<location>rtmp://103.255.15.222:1935/atcs-kota/Jlagran.stream</location>
+			<title></title>
+			<annotation>Alias: Simpang Jlagran</annotation>
+			<annotation>Wilayah: Yogyakarta</annotation>
+			<extension application="http://www.videolan.org/vlc/playlist/0">
+				<vlc:id>66</vlc:id>
+				<vlc:option>network-caching=1000</vlc:option>
+			</extension>
+		</track>
+	</trackList>
+	<extension application="http://www.videolan.org/vlc/playlist/0">
+		<vlc:item tid="0"/>
+		<vlc:item tid="1"/>
+		<vlc:item tid="2"/>
+		<vlc:item tid="3"/>
+		<vlc:item tid="4"/>
+		<vlc:item tid="5"/>
+		<vlc:item tid="6"/>
+		<vlc:item tid="7"/>
+		<vlc:item tid="8"/>
+		<vlc:item tid="9"/>
+		<vlc:item tid="10"/>
+		<vlc:item tid="11"/>
+		<vlc:item tid="12"/>
+		<vlc:item tid="13"/>
+		<vlc:item tid="14"/>
+		<vlc:item tid="15"/>
+		<vlc:item tid="16"/>
+		<vlc:item tid="17"/>
+		<vlc:item tid="18"/>
+		<vlc:item tid="19"/>
+		<vlc:item tid="20"/>
+		<vlc:item tid="21"/>
+		<vlc:item tid="22"/>
+		<vlc:item tid="23"/>
+		<vlc:item tid="24"/>
+		<vlc:item tid="25"/>
+		<vlc:item tid="26"/>
+		<vlc:item tid="27"/>
+		<vlc:item tid="28"/>
+		<vlc:item tid="29"/>
+		<vlc:item tid="30"/>
+		<vlc:item tid="31"/>
+		<vlc:item tid="32"/>
+		<vlc:item tid="33"/>
+		<vlc:item tid="34"/>
+		<vlc:item tid="35"/>
+		<vlc:item tid="36"/>
+		<vlc:item tid="37"/>
+		<vlc:item tid="38"/>
+		<vlc:item tid="39"/>
+		<vlc:item tid="40"/>
+		<vlc:item tid="41"/>
+		<vlc:item tid="42"/>
+		<vlc:item tid="43"/>
+		<vlc:item tid="44"/>
+		<vlc:item tid="45"/>
+		<vlc:item tid="46"/>
+		<vlc:item tid="47"/>
+		<vlc:item tid="48"/>
+		<vlc:item tid="49"/>
+		<vlc:item tid="50"/>
+		<vlc:item tid="51"/>
+		<vlc:item tid="52"/>
+		<vlc:item tid="53"/>
+		<vlc:item tid="54"/>
+		<vlc:item tid="55"/>
+		<vlc:item tid="56"/>
+		<vlc:item tid="57"/>
+		<vlc:item tid="58"/>
+		<vlc:item tid="59"/>
+		<vlc:item tid="60"/>
+		<vlc:item tid="61"/>
+		<vlc:item tid="62"/>
+		<vlc:item tid="63"/>
+		<vlc:item tid="64"/>
+		<vlc:item tid="65"/>
+		<vlc:item tid="66"/>
+	</extension>
+</playlist>

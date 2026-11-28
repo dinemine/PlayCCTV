@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #17283d;
+}
+.cctv-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+.label {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #687789;
+    margin-bottom: 18px;
+}
+.alias {
+    font-size: clamp(42px, 7vw, 96px);
+    line-height: 1.05;
+    font-weight: 800;
+    max-width: 95vw;
+}
+.camera {
+    margin-top: 18px;
+    font-size: 22px;
+    color: #687789;
+}
+.status {
+    margin-top: 25px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #eef2f6;
+    font-weight: 700;
+}
+.state-playing { color: #16834a; }
+.state-offline, .state-error, .state-stopped { color: #c62828; }

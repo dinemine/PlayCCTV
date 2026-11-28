@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuaca CCTV DIY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='weather.css') }}">
+</head>
+
+<body>
+    <main class="weather-container">
+        <section class="weather-widget">
+
+            <div class="weather-label">INFO CUACA</div>
+
+            <div id="weather-widget">
+                <div class="loading">Menunggu CCTV aktif...</div>
+            </div>
+
+            <!-- Sumber data -->
+            <div class="weather-source">
+                Sumber: BMKG
+            </div>
+
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='weather.js') }}"></script>
+</body>
+</html>
