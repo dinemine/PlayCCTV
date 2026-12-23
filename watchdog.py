@@ -13,7 +13,7 @@ load_dotenv()
 # ---------------- Configuration ----------------
 # Point this at your spare/test VLC (port 8000) while testing, switch to
 # the live one (port 8007) once you're confident in the behavior.
-VLC_HOST = os.environ.get("WATCHDOG_VLC_HOST", "http://10.200.253.4:8080").rstrip("/")
+VLC_HOST = os.environ.get("WATCHDOG_VLC_HOST", "http://172.16.100.158:8080").rstrip("/")
 VLC_PORT = int(os.environ.get("WATCHDOG_VLC_PORT", "5055")) if os.environ.get("WATCHDOG_VLC_PORT", "") else None
 VLC_PASSWORD = os.environ.get("VLC_PASSWORD", "jitv2026")
 

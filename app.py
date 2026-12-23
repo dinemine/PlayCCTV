@@ -3,6 +3,8 @@ from __future__ import annotations
 import os
 import time
 from typing import Any, Dict
+from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
 
 import requests
 from dotenv import load_dotenv
@@ -23,7 +25,7 @@ app = Flask(
 
 DAFTAR_KAMERA_URL = os.environ.get(
     "DAFTAR_KAMERA_URL",
-    "http://10.200.253.2:8040/daftar_kamera",
+    "http://202.169.231.242:8030/daftar_kamera",
 )
 
 DAFTAR_KAMERA_CACHE_SECONDS = float(
@@ -34,6 +36,8 @@ BMKG_URL = "https://api.bmkg.go.id/publik/prakiraan-cuaca"
 
 _location_cache: list = []
 _location_cache_at: float = 0.0
+_playlist_metadata_cache: Dict[str, Dict[str, str]] = {}
+_playlist_metadata_cache_at: float = 0.0
 
 
 
@@ -133,6 +137,103 @@ def load_location_data() -> list:
         return _location_cache
 
 
+def load_playlist_metadata() -> Dict[str, Dict[str, str]]:
+    """Map playlist stream filenames to alias and region metadata."""
+
+    global _playlist_metadata_cache
+    global _playlist_metadata_cache_at
+
+    now = time.monotonic()
+
+    if (
+        _playlist_metadata_cache
+        and (now - _playlist_metadata_cache_at)
+        < DAFTAR_KAMERA_CACHE_SECONDS
+    ):
+        return _playlist_metadata_cache
+
+    playlist_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        os.environ.get("PLAYLIST_REGULAR_PATH", "cctvRegular.xspf"),
+    )
+
+    try:
+        root = ET.parse(playlist_path).getroot()
+        metadata: Dict[str, Dict[str, str]] = {}
+
+        for track in root.findall(".//{*}track"):
+            location = track.find("{*}location")
+            if location is None or not location.text:
+                continue
+
+            alias = ""
+            region = ""
+            for annotation in track.findall("{*}annotation"):
+                annotation_text = (annotation.text or "").strip()
+                if annotation_text.startswith("Alias:"):
+                    alias = annotation_text.partition(":")[2].strip()
+                elif annotation_text.startswith("Wilayah:"):
+                    region = annotation_text.partition(":")[2].strip()
+
+            stream_key = _stream_match_key(location.text)
+            if stream_key and alias:
+                metadata[stream_key] = {
+                    "alias": alias,
+                    "region": region,
+                }
+
+        _playlist_metadata_cache = metadata
+        _playlist_metadata_cache_at = now
+        return metadata
+
+    except Exception as e:
+        log_exception(
+            e,
+            context="FAILED membaca playlist regular",
+            logger_name="kamera",
+        )
+        return _playlist_metadata_cache
+
+
+def _find_region_camera(
+    location_items: list,
+    region: str,
+) -> Dict[str, str]:
+    """Find the regional Pantauan Wilayah item used by special playlist tracks."""
+
+    region_key = _normalize_match_key(region)
+    if not region_key:
+        return {}
+
+    candidates = []
+
+    for loc in location_items:
+        name_key = _normalize_match_key(loc["name"])
+        alias_key = _normalize_match_key(loc["alias_name"])
+        stream_url = loc["stream_url"]
+
+        if (
+            region_key not in name_key
+            and region_key not in alias_key
+        ):
+            continue
+
+        if "/vod/" not in stream_url.lower():
+            continue
+
+        candidates.append(loc)
+
+    expected = f"pantauan wilayah {region_key}"
+    for loc in candidates:
+        if (
+            _normalize_match_key(loc["name"]) == expected
+            or _normalize_match_key(loc["alias_name"]) == expected
+        ):
+            return loc
+
+    return candidates[0] if candidates else {}
+
+
 
 # VLC
 
@@ -140,7 +241,7 @@ def get_vlc_status() -> Dict[str, Any]:
 
     host = os.environ.get(
         "VLC_HOST",
-        "http://10.200.253.4:8080"
+        "http://10.200.253.7:8080"
     ).rstrip("/")
 
     password = os.environ.get(
@@ -195,6 +296,65 @@ def _filename_from_status(
     return filename
 
 
+def _normalize_match_key(value: Any) -> str:
+
+    return str(value or "").strip().casefold()
+
+
+def _stream_match_key(value: Any) -> str:
+
+    raw_value = str(value or "").strip()
+
+    if not raw_value:
+        return ""
+
+    if raw_value.casefold().startswith("mp4:"):
+        raw_value = raw_value[4:]
+
+    try:
+        parsed = urlsplit(raw_value)
+        path = parsed.path
+    except ValueError:
+        path = raw_value.split("?", 1)[0].split("#", 1)[0]
+
+    path = unquote(path).replace("\\", "/")
+    filename = path.rsplit("/", 1)[-1].strip()
+
+    if filename.casefold().startswith("mp4:"):
+        filename = filename[4:]
+
+    if filename.casefold().endswith(".stream"):
+        filename = filename[:-7]
+
+    return _normalize_match_key(filename)
+
+
+def _matches_location(
+    loc: Dict[str, str],
+    candidate: str,
+) -> bool:
+
+    candidate_key = _normalize_match_key(candidate)
+
+    if not candidate_key:
+        return False
+
+    if candidate_key in {
+        _normalize_match_key(loc["name"]),
+        _normalize_match_key(loc["alias_name"]),
+    }:
+        return True
+
+    candidate_stream_key = _stream_match_key(candidate)
+    location_stream_key = _stream_match_key(loc["stream_url"])
+
+    return bool(
+        candidate_stream_key
+        and location_stream_key
+        and candidate_stream_key == location_stream_key
+    )
+
+
 
 # CURRENT CAMERA
 
@@ -226,19 +386,42 @@ def extract_now_playing(
     filename = _filename_from_status(status)
 
     location_items = load_location_data()
+    playlist_metadata = load_playlist_metadata()
+
+    uri = (
+        status.get("uri")
+        or meta.get("url")
+    )
 
     alias_name = ""
     camera_name = filename
     adm4 = ""
 
 
-    # 1. COCOKKAN NAMA FILE VLC
+    # COCOKKAN JUDUL, FILE, DAN URI VLC
 
-    if filename:
+    candidates = (
+        meta_title,
+        filename,
+        str(uri or "").strip(),
+    )
+
+    playlist_key = _stream_match_key(uri or filename)
+    playlist_info = playlist_metadata.get(playlist_key, {})
+    playlist_alias = playlist_info.get("alias", "")
+    playlist_region = playlist_info.get("region", "")
+
+    if playlist_alias:
+        candidates += (playlist_alias,)
+
+    for candidate in candidates:
+
+        if not candidate:
+            continue
 
         for loc in location_items:
 
-            if loc["name"] == filename:
+            if _matches_location(loc, candidate):
 
                 alias_name = loc["alias_name"]
                 camera_name = loc["name"]
@@ -246,33 +429,22 @@ def extract_now_playing(
 
                 break
 
+        if alias_name:
+            break
 
-    # 2. FALLBACK BERDASARKAN STREAM URL
+    if not alias_name and playlist_region:
+        region_camera = _find_region_camera(
+            location_items,
+            playlist_region,
+        )
 
-    if not alias_name and filename:
+        if region_camera:
+            alias_name = playlist_alias or region_camera["alias_name"]
+            camera_name = region_camera["name"]
+            adm4 = region_camera["adm4"]
 
-        for loc in location_items:
 
-            stream_url = loc["stream_url"]
-
-            if (
-                stream_url == filename
-                or stream_url.endswith(
-                    f"/{filename}"
-                )
-                or stream_url.endswith(
-                    f"/{filename}.stream"
-                )
-            ):
-
-                alias_name = loc["alias_name"]
-                camera_name = loc["name"]
-                adm4 = loc["adm4"]
-
-                break
-
-    
-    # 3. FALLBACK
+    # FALLBACK
 
     if not alias_name:
 
@@ -294,10 +466,7 @@ def extract_now_playing(
 
         "adm4": adm4,
 
-        "uri": (
-            status.get("uri")
-            or meta.get("url")
-        ),
+        "uri": uri,
 
         "state": (
             status.get("state")

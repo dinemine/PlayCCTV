@@ -187,9 +187,15 @@ async function syncWeatherToVlc() {
         const adm4 = String(data.adm4 || '').trim();
         const itemId = data.current_item_id;
         const state = String(data.state || '').toLowerCase();
+        const time = Number(data.time || 0);
+        const isDead =
+            state === 'stopped' ||
+            state === 'ended' ||
+            state === 'error' ||
+            (state === 'playing' && time <= 0);
 
         // Jangan ganti-ganti lokasi saat VLC offline.
-        if (!alias || alias === 'Loading...' || state === 'offline') {
+        if (!alias || alias === 'Loading...' || state === 'offline' || isDead) {
             if (currentAlias !== 'offline') {
                 currentAlias = 'offline';
                 currentCameraId = null;

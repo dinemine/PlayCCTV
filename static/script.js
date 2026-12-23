@@ -205,10 +205,21 @@ async function syncWithVlc() {
             "unknown"
         ).toLowerCase();
 
+        const time = Number(data.time || 0);
+
+        const isDead =
+            state === "stopped" ||
+            state === "ended" ||
+            state === "error" ||
+            (
+                state === "playing" &&
+                time <= 0
+            );
+
         const itemId = data.current_item_id;
 
         cctvNameEl.textContent =
-            alias || "Loading...";
+            isDead ? "Loading..." : (alias || "Loading...");
 
         cctvStateEl.textContent = state;
 
@@ -226,7 +237,8 @@ async function syncWithVlc() {
         if (
             !alias ||
             alias === "Loading..." ||
-            state === "offline"
+            state === "offline" ||
+            isDead
         ) {
 
             if (currentAlias !== "Loading...") {
