@@ -44,12 +44,18 @@
       async function refresh() {
         try {
           const res = await fetch('/now', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP error');
           const data = await res.json();
-          let title = data.title || 'Unknown';
-          title = title.replace(/^mp4:/i, '').replace(/\.mp4$/i, '').replace(/_/g, ' ');
+          let title = String(data.title || '').trim();
+          const state = String(data.state || '').trim().toLowerCase();
+          if (data.error || state === 'error' || title.toLowerCase() === 'error') {
+            document.getElementById('title').textContent = 'MENUNGGU';
+            return;
+          }
+          title = (title || 'Unknown').replace(/^mp4:/i, '').replace(/\.mp4$/i, '').replace(/_/g, ' ');
           document.getElementById('title').textContent = title;
         } catch (err) {
-          document.getElementById('title').textContent = 'Menunggu';
+          document.getElementById('title').textContent = 'MENUNGGU';
         }
       }
 
