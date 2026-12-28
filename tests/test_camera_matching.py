@@ -1,10 +1,33 @@
 import unittest
 from unittest.mock import patch
 
-from app import extract_now_playing
+from app import app, extract_now_playing
 
 
 class TestCameraMatching(unittest.TestCase):
+    @patch(
+        "app.load_location_data",
+        return_value=[
+            {
+                "name": "Lokasi Kamera",
+                "alias_name": "Alias Internal",
+                "stream_url": "rtmp://private.test/live?token=secret",
+                "adm4": "34.71.01.1001",
+            }
+        ],
+    )
+    def test_cameras_endpoint_returns_title_without_source_url(
+        self,
+        load_location_data,
+    ):
+        with app.test_client() as client:
+            response = client.get("/cameras")
+
+        self.assertEqual(
+            response.get_json(),
+            [{"title": "Lokasi Kamera", "adm4": "34.71.01.1001"}],
+        )
+
     @patch("app.load_playlist_metadata", return_value={})
     @patch("app.load_location_data", return_value=[])
     def test_url_in_title_does_not_become_alias(

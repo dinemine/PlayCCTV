@@ -25,7 +25,7 @@ app = Flask(
 
 DAFTAR_KAMERA_URL = os.environ.get(
     "DAFTAR_KAMERA_URL",
-    "http://202.169.231.242:8030/daftar_kamera",
+    "http://10.200.253.2:8040/daftar_kamera",
 )
 
 DAFTAR_KAMERA_CACHE_SECONDS = float(
@@ -44,6 +44,22 @@ WEATHER_CACHE_SECONDS = 60
 
 
 # CAMERA
+
+def _is_safe_label(value: str) -> bool:
+    text = str(value or "").strip()
+    if not text:
+        return False
+
+    lower = text.casefold()
+    return (
+        "://" not in text
+        and "?" not in text
+        and "@" not in text
+        and "pass=" not in lower
+        and "password=" not in lower
+        and "token=" not in lower
+    )
+
 
 def _normalize_camera(cam: Dict[str, Any]) -> Dict[str, str]:
 
@@ -449,20 +465,17 @@ def extract_now_playing(
     # FALLBACK
 
     if not alias_name:
-        if playlist_alias:
+        if _is_safe_label(playlist_alias):
             alias_name = playlist_alias
-        elif (
-            meta_title
-            and "://" not in meta_title
-            and "?" not in meta_title
-            and "@" not in meta_title
-            and "pass=" not in meta_title.lower()
-            and "password=" not in meta_title.lower()
-            and "token=" not in meta_title.lower()
-        ):
+        elif _is_safe_label(meta_title):
             alias_name = meta_title
         else:
             alias_name = "CCTV Aktif"
+    elif not _is_safe_label(alias_name):
+        alias_name = "CCTV Aktif"
+
+    if not _is_safe_label(camera_name):
+        camera_name = ""
 
     return {
 
@@ -580,9 +593,15 @@ def now():
 @app.get("/cameras")
 def cameras():
 
-    return jsonify(
-        load_location_data()
-    )
+    safe_cameras = [
+        {
+            "title": cam["name"],
+            "adm4": cam["adm4"],
+        }
+        for cam in load_location_data()
+    ]
+
+    return jsonify(safe_cameras)
 
 
 
