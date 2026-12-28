@@ -451,7 +451,15 @@ def extract_now_playing(
     if not alias_name:
         if playlist_alias:
             alias_name = playlist_alias
-        elif meta_title and "://" not in meta_title and "?" not in meta_title and "pass=" not in meta_title.lower():
+        elif (
+            meta_title
+            and "://" not in meta_title
+            and "?" not in meta_title
+            and "@" not in meta_title
+            and "pass=" not in meta_title.lower()
+            and "password=" not in meta_title.lower()
+            and "token=" not in meta_title.lower()
+        ):
             alias_name = meta_title
         else:
             alias_name = "CCTV Aktif"

@@ -7,6 +7,29 @@ from app import extract_now_playing
 class TestCameraMatching(unittest.TestCase):
     @patch("app.load_playlist_metadata", return_value={})
     @patch("app.load_location_data", return_value=[])
+    def test_url_in_title_does_not_become_alias(
+        self,
+        load_location_data,
+        load_playlist_metadata,
+    ):
+        status = {
+            "information": {
+                "category": {
+                    "meta": {
+                        "title": "rtmp://example.test/cam?token=secret",
+                    }
+                }
+            },
+            "uri": "rtmp://example.test/cam?token=secret",
+        }
+
+        result = extract_now_playing(status)
+
+        self.assertEqual(result["alias_name"], "CCTV Aktif")
+        self.assertIsNone(result["uri"])
+
+    @patch("app.load_playlist_metadata", return_value={})
+    @patch("app.load_location_data", return_value=[])
     def test_unmatched_stream_does_not_expose_url_or_credentials(
         self,
         load_location_data,
