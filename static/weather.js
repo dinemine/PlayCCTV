@@ -8,7 +8,9 @@
 const widget = document.getElementById('weather-widget');
 let currentCameraId = null;
 let currentAlias = '';
+let currentAdm4 = '';
 let weatherRequestId = 0;
+let isSyncingWeather = false;
 
 function normalize(value) {
     return String(value || '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -179,8 +181,12 @@ async function fetchWeather(adm4, alias) {
 }
 
 async function syncWeatherToVlc() {
+    if (isSyncingWeather) return;
+    isSyncingWeather = true;
+
     try {
         const response = await fetch(`/now?t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         const alias = String(data.alias_name || data.title || '').trim();
         const cameraName = String(data.camera_name || '').trim();
@@ -207,12 +213,14 @@ async function syncWeatherToVlc() {
 
         // Satu-satunya pemicu perpindahan cuaca adalah CCTV VLC berubah.
         const changed = itemId !== currentCameraId || normalize(alias) !== normalize(currentAlias);
-        if (!changed) return;
+        const adm4Changed = adm4 !== currentAdm4;
+        if (!changed && !adm4Changed) return;
 
         currentCameraId = itemId;
         currentAlias = alias;
+        currentAdm4 = adm4;
 
-       if (!adm4) {
+        if (!adm4) {
     weatherRequestId++;
 
     widget.innerHTML = `
@@ -231,6 +239,8 @@ async function syncWeatherToVlc() {
 fetchWeather(adm4, alias);
     } catch (error) {
         loading('Menunggu koneksi VLC...');
+    } finally {
+        isSyncingWeather = false;
     }
 }
 

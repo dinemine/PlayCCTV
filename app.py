@@ -38,6 +38,8 @@ _location_cache: list = []
 _location_cache_at: float = 0.0
 _playlist_metadata_cache: Dict[str, Dict[str, str]] = {}
 _playlist_metadata_cache_at: float = 0.0
+_weather_cache: Dict[str, tuple[float, Dict[str, Any]]] = {}
+WEATHER_CACHE_SECONDS = 60
 
 
 
@@ -447,12 +449,12 @@ def extract_now_playing(
     # FALLBACK
 
     if not alias_name:
-
-        alias_name = (
-            meta_title
-            or filename
-            or "Loading..."
-        )
+        if playlist_alias:
+            alias_name = playlist_alias
+        elif meta_title and "://" not in meta_title and "?" not in meta_title and "pass=" not in meta_title.lower():
+            alias_name = meta_title
+        else:
+            alias_name = "CCTV Aktif"
 
     return {
 
@@ -462,11 +464,11 @@ def extract_now_playing(
 
         "camera_name": camera_name,
 
-        "filename": filename,
+        "filename": "",
 
         "adm4": adm4,
 
-        "uri": uri,
+        "uri": None,
 
         "state": (
             status.get("state")
@@ -645,14 +647,20 @@ def cuaca_data():
                 "data": None,
             }), 200
 
-        response = requests.get(
-            BMKG_URL,
-            params={"adm4": adm4},
-            headers=BMKG_HEADERS,
-            timeout=10,
-        )
-        response.raise_for_status()
-        data = response.json()
+        cached_weather = _weather_cache.get(adm4)
+        now = time.monotonic()
+        if cached_weather and now - cached_weather[0] < WEATHER_CACHE_SECONDS:
+            data = cached_weather[1]
+        else:
+            response = requests.get(
+                BMKG_URL,
+                params={"adm4": adm4},
+                headers=BMKG_HEADERS,
+                timeout=10,
+            )
+            response.raise_for_status()
+            data = response.json()
+            _weather_cache[adm4] = (now, data)
 
         return jsonify({
             "status": True,

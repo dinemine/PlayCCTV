@@ -5,6 +5,31 @@ from app import extract_now_playing
 
 
 class TestCameraMatching(unittest.TestCase):
+    @patch("app.load_playlist_metadata", return_value={})
+    @patch("app.load_location_data", return_value=[])
+    def test_unmatched_stream_does_not_expose_url_or_credentials(
+        self,
+        load_location_data,
+        load_playlist_metadata,
+    ):
+        status = {
+            "information": {
+                "category": {
+                    "meta": {
+                        "title": "VIEWCANDIBOKO.STREAM?user=cleon&pass=secret",
+                        "filename": "VIEWCANDIBOKO.STREAM?user=cleon&pass=secret",
+                    }
+                }
+            },
+            "uri": "rtmp://example.test/cam?user=cleon&pass=secret",
+        }
+
+        result = extract_now_playing(status)
+
+        self.assertEqual(result["alias_name"], "CCTV Aktif")
+        self.assertIsNone(result["uri"])
+        self.assertEqual(result["filename"], "")
+
     @patch("app.load_location_data")
     def test_playlist_title_matches_endpoint_when_urls_differ(
         self,
