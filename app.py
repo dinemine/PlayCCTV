@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import os
+import threading
 import time
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
@@ -33,11 +35,15 @@ DAFTAR_KAMERA_CACHE_SECONDS = float(
 )
 
 BMKG_URL = "https://api.bmkg.go.id/publik/prakiraan-cuaca"
+BMKG_TIMEZONE = timezone(timedelta(hours=7))
 
 _location_cache: list = []
 _location_cache_at: float = 0.0
 _playlist_metadata_cache: Dict[str, Dict[str, str]] = {}
 _playlist_metadata_cache_at: float = 0.0
+_bmkg_cache: Dict[str, Dict[str, Any]] = {}
+_bmkg_cache_lock = threading.Lock()
+_bmkg_request_locks: Dict[str, threading.Lock] = {}
 
 
 
@@ -624,16 +630,26 @@ def build_error_payload(exc: BaseException, fallback_message: str = "Terjadi kes
 
 @app.get("/cuaca-data")
 def cuaca_data():
+    adm4 = ""
+    camera_name = ""
+    alias_name = ""
+    now = datetime.now(BMKG_TIMEZONE)
+    hour_start = now.replace(minute=0, second=0, microsecond=0)
+    next_update = hour_start + timedelta(hours=1)
+    hour_key = hour_start.isoformat()
+
     try:
         adm4_param = (request.args.get("adm4") or "").strip()
         alias_param = (request.args.get("alias") or "").strip()
 
-        status = get_vlc_status()
-        current = extract_now_playing(status)
-
-        adm4 = adm4_param or current.get("adm4", "").strip()
-        camera_name = current.get("camera_name", "")
-        alias_name = alias_param or current.get("alias_name", "")
+        adm4 = adm4_param
+        if adm4:
+            alias_name = alias_param
+        else:
+            current = extract_now_playing(get_vlc_status())
+            adm4 = current.get("adm4", "").strip()
+            camera_name = current.get("camera_name", "")
+            alias_name = alias_param or current.get("alias_name", "")
 
         if not adm4:
             return jsonify({
@@ -645,20 +661,39 @@ def cuaca_data():
                 "data": None,
             }), 200
 
-        response = requests.get(
-            BMKG_URL,
-            params={"adm4": adm4},
-            headers=BMKG_HEADERS,
-            timeout=10,
-        )
-        response.raise_for_status()
-        data = response.json()
+        with _bmkg_cache_lock:
+            request_lock = _bmkg_request_locks.setdefault(
+                adm4,
+                threading.Lock(),
+            )
+
+        with request_lock:
+            with _bmkg_cache_lock:
+                cached = _bmkg_cache.get(adm4)
+            if cached and cached["hour"] == hour_key:
+                data = cached["data"]
+            else:
+                response = requests.get(
+                    BMKG_URL,
+                    params={"adm4": adm4},
+                    headers=BMKG_HEADERS,
+                    timeout=10,
+                )
+                response.raise_for_status()
+                data = response.json()
+                with _bmkg_cache_lock:
+                    _bmkg_cache[adm4] = {
+                        "hour": hour_key,
+                        "data": data,
+                    }
 
         return jsonify({
             "status": True,
             "adm4": adm4,
             "camera": camera_name,
             "alias": alias_name,
+            "hour_start": hour_start.isoformat(),
+            "next_update": next_update.isoformat(),
             "data": data,
         }), 200
 
@@ -675,6 +710,8 @@ def cuaca_data():
                 camera=camera_name,
                 alias=alias_name,
             )
+        payload["hour_start"] = hour_start.isoformat()
+        payload["next_update"] = next_update.isoformat()
         import traceback
         payload["trace_tail"] = traceback.format_exc().splitlines()[-4:]
         return jsonify(payload), 200

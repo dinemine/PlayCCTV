@@ -8,7 +8,9 @@
 const widget = document.getElementById('weather-widget');
 let currentCameraId = null;
 let currentAlias = '';
+let currentAdm4 = '';
 let weatherRequestId = 0;
+let weatherRefreshTimer = null;
 
 function normalize(value) {
     return String(value || '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -48,10 +50,16 @@ function parseBmkgLocalDate(dateStr) {
     return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
-function pickClosestWeather(bmkgPayload, now = new Date()) {
+function pickClosestWeather(bmkgPayload, hourStart) {
     const days = bmkgPayload?.data;
     if (!Array.isArray(days) || days.length === 0) {
         return null;
+    }
+
+    const parsedHour = parseBmkgLocalDate(hourStart);
+    const anchor = parsedHour || new Date();
+    if (!parsedHour) {
+        anchor.setMinutes(0, 0, 0);
     }
 
     let closestItem = null;
@@ -68,7 +76,7 @@ function pickClosestWeather(bmkgPayload, now = new Date()) {
                 const itemTime = parseBmkgLocalDate(item?.local_datetime);
                 if (!itemTime) continue;
 
-                const diff = Math.abs(itemTime.getTime() - now.getTime());
+                const diff = Math.abs(itemTime.getTime() - anchor.getTime());
                 if (diff < smallestDiff) {
                     smallestDiff = diff;
                     closestItem = item;
@@ -78,6 +86,21 @@ function pickClosestWeather(bmkgPayload, now = new Date()) {
     }
 
     return closestItem || days[0]?.cuaca?.[0]?.[0] || null;
+}
+
+function scheduleWeatherRefresh(nextUpdate, adm4) {
+    clearTimeout(weatherRefreshTimer);
+
+    const refreshAt = parseBmkgLocalDate(nextUpdate);
+    if (!refreshAt) {
+        return;
+    }
+
+    weatherRefreshTimer = setTimeout(() => {
+        if (adm4 === currentAdm4 && currentAlias && currentAlias !== 'offline') {
+            fetchWeather(adm4, currentAlias);
+        }
+    }, Math.max(0, refreshAt.getTime() - Date.now()));
 }
 
 async function fetchWeather(adm4, alias) {
@@ -116,21 +139,23 @@ async function fetchWeather(adm4, alias) {
 
         const payload = await response.json();
 
+        if (
+            requestId !== weatherRequestId ||
+            cleanAdm4 !== currentAdm4
+        ) {
+            return;
+        }
+
+        scheduleWeatherRefresh(payload?.next_update, cleanAdm4);
+
         if (!payload?.status) {
             throw new Error(payload?.message || 'Gagal mengambil data cuaca dari server');
         }
 
-        const w = pickClosestWeather(payload.data);
+        const w = pickClosestWeather(payload.data, payload.hour_start);
 
         if (!w) {
             throw new Error('Data BMKG kosong');
-        }
-
-        if (
-            requestId !== weatherRequestId ||
-            alias !== currentAlias
-        ) {
-            return;
         }
 
         const weatherIcon = icon(w.weather);
@@ -142,7 +167,7 @@ async function fetchWeather(adm4, alias) {
                     <span class="weather-icon">${weatherIcon}</span>
                 </div>
 
-                <div class="wx-city">${alias}</div>
+                <div class="wx-city">${currentAlias}</div>
             </div>
 
             <div class="wx-condition">
@@ -164,14 +189,14 @@ async function fetchWeather(adm4, alias) {
         `;
 
     } catch (error) {
-        if (requestId !== weatherRequestId || alias !== currentAlias) {
+        if (requestId !== weatherRequestId || cleanAdm4 !== currentAdm4) {
             return;
         }
 
         widget.innerHTML = `
             <div class="error">
                 <b>Data cuaca gagal dimuat</b>
-                <div>${alias}</div>
+                <div>${currentAlias}</div>
                 <small>${error.message}</small>
             </div>
         `;
@@ -199,7 +224,9 @@ async function syncWeatherToVlc() {
             if (currentAlias !== 'offline') {
                 currentAlias = 'offline';
                 currentCameraId = null;
+                currentAdm4 = '';
                 weatherRequestId++;
+                clearTimeout(weatherRefreshTimer);
                 loading('Menunggu koneksi VLC...');
             }
             return;
@@ -212,23 +239,37 @@ async function syncWeatherToVlc() {
         currentCameraId = itemId;
         currentAlias = alias;
 
-       if (!adm4) {
-    weatherRequestId++;
+        if (!adm4) {
+            currentAdm4 = '';
+            clearTimeout(weatherRefreshTimer);
+            weatherRequestId++;
 
-    widget.innerHTML = `
-        <div class="error">
-            <b>ADM4 belum tersedia</b>
-            <div>${alias}</div>
-            <small>
-                Silakan isi ADM4 kamera pada config.json.
-            </small>
-        </div>
-    `;
+            widget.innerHTML = `
+                <div class="error">
+                    <b>ADM4 belum tersedia</b>
+                    <div>${alias}</div>
+                    <small>
+                        Silakan isi ADM4 kamera pada config.json.
+                    </small>
+                </div>
+            `;
 
-    return;
-}
+            return;
+        }
 
-fetchWeather(adm4, alias);
+        if (adm4 === currentAdm4) {
+            const city = widget.querySelector('.wx-city');
+            const errorLocation = widget.querySelector('.error div');
+            if (city) city.textContent = alias;
+            if (errorLocation) errorLocation.textContent = alias;
+            if (widget.querySelector('.loading')) {
+                loading(`Memuat cuaca ${alias}...`);
+            }
+            return;
+        }
+
+        currentAdm4 = adm4;
+        fetchWeather(adm4, alias);
     } catch (error) {
         loading('Menunggu koneksi VLC...');
     }
