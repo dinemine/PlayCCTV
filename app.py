@@ -49,6 +49,22 @@ _bmkg_request_locks: Dict[str, threading.Lock] = {}
 
 # CAMERA
 
+def _is_safe_label(value: str) -> bool:
+    text = str(value or "").strip()
+    if not text:
+        return False
+
+    lower = text.casefold()
+    return (
+        "://" not in text
+        and "?" not in text
+        and "@" not in text
+        and "pass=" not in lower
+        and "password=" not in lower
+        and "token=" not in lower
+    )
+
+
 def _normalize_camera(cam: Dict[str, Any]) -> Dict[str, str]:
 
     name = (
@@ -453,12 +469,17 @@ def extract_now_playing(
     # FALLBACK
 
     if not alias_name:
+        if _is_safe_label(playlist_alias):
+            alias_name = playlist_alias
+        elif _is_safe_label(meta_title):
+            alias_name = meta_title
+        else:
+            alias_name = "CCTV Aktif"
+    elif not _is_safe_label(alias_name):
+        alias_name = "CCTV Aktif"
 
-        alias_name = (
-            meta_title
-            or filename
-            or "Loading..."
-        )
+    if not _is_safe_label(camera_name):
+        camera_name = ""
 
     return {
 
@@ -468,11 +489,11 @@ def extract_now_playing(
 
         "camera_name": camera_name,
 
-        "filename": filename,
+        "filename": "",
 
         "adm4": adm4,
 
-        "uri": uri,
+        "uri": None,
 
         "state": (
             status.get("state")
@@ -576,9 +597,15 @@ def now():
 @app.get("/cameras")
 def cameras():
 
-    return jsonify(
-        load_location_data()
-    )
+    safe_cameras = [
+        {
+            "title": cam["name"],
+            "adm4": cam["adm4"],
+        }
+        for cam in load_location_data()
+    ]
+
+    return jsonify(safe_cameras)
 
 
 

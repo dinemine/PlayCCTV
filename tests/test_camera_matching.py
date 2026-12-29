@@ -1,10 +1,81 @@
 import unittest
 from unittest.mock import patch
 
-from app import extract_now_playing
+from app import app, extract_now_playing
 
 
 class TestCameraMatching(unittest.TestCase):
+    @patch(
+        "app.load_location_data",
+        return_value=[
+            {
+                "name": "Lokasi Kamera",
+                "alias_name": "Alias Internal",
+                "stream_url": "rtmp://private.test/live?token=secret",
+                "adm4": "34.71.01.1001",
+            }
+        ],
+    )
+    def test_cameras_endpoint_returns_title_without_source_url(
+        self,
+        load_location_data,
+    ):
+        with app.test_client() as client:
+            response = client.get("/cameras")
+
+        self.assertEqual(
+            response.get_json(),
+            [{"title": "Lokasi Kamera", "adm4": "34.71.01.1001"}],
+        )
+
+    @patch("app.load_playlist_metadata", return_value={})
+    @patch("app.load_location_data", return_value=[])
+    def test_url_in_title_does_not_become_alias(
+        self,
+        load_location_data,
+        load_playlist_metadata,
+    ):
+        status = {
+            "information": {
+                "category": {
+                    "meta": {
+                        "title": "rtmp://example.test/cam?token=secret",
+                    }
+                }
+            },
+            "uri": "rtmp://example.test/cam?token=secret",
+        }
+
+        result = extract_now_playing(status)
+
+        self.assertEqual(result["alias_name"], "CCTV Aktif")
+        self.assertIsNone(result["uri"])
+
+    @patch("app.load_playlist_metadata", return_value={})
+    @patch("app.load_location_data", return_value=[])
+    def test_unmatched_stream_does_not_expose_url_or_credentials(
+        self,
+        load_location_data,
+        load_playlist_metadata,
+    ):
+        status = {
+            "information": {
+                "category": {
+                    "meta": {
+                        "title": "VIEWCANDIBOKO.STREAM?user=cleon&pass=secret",
+                        "filename": "VIEWCANDIBOKO.STREAM?user=cleon&pass=secret",
+                    }
+                }
+            },
+            "uri": "rtmp://example.test/cam?user=cleon&pass=secret",
+        }
+
+        result = extract_now_playing(status)
+
+        self.assertEqual(result["alias_name"], "CCTV Aktif")
+        self.assertIsNone(result["uri"])
+        self.assertEqual(result["filename"], "")
+
     @patch("app.load_location_data")
     def test_playlist_title_matches_endpoint_when_urls_differ(
         self,
