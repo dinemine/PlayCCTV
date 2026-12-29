@@ -25,7 +25,7 @@ app = Flask(
 
 DAFTAR_KAMERA_URL = os.environ.get(
     "DAFTAR_KAMERA_URL",
-    "http://202.169.231.242:8030/daftar_kamera",
+    "http://10.200.253.2:8040/daftar_kamera",
 )
 
 DAFTAR_KAMERA_CACHE_SECONDS = float(
